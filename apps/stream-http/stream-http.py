@@ -156,7 +156,9 @@ class CameraHandler(SimpleHTTPRequestHandler):
         frame_count = 0
         try:
             for frame in read_jpeg_frames(self.mjpeg_sock):
-                self.wfile.write(b'--frame\r\nContent-Type: image/jpeg\r\n\r\n')
+                self.wfile.write(b'--frame\r\nContent-Type: image/jpeg\r\n')
+                self.wfile.write(f'Content-Length: {len(frame)}\r\n'.encode())
+                self.wfile.write(b'\r\n')
                 self.wfile.write(frame)
                 self.wfile.write(b'\r\n')
                 self.wfile.flush()
